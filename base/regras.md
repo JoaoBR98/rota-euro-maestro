@@ -9,6 +9,7 @@ Quem lê este arquivo é o Claude. "Cliente" é a pessoa dona das lojas, que est
 - Esta é a **pasta das lojas**. Cada loja é uma subpasta, com o arquivo de estado `loja.md`. A conversa abre sempre aqui, nunca dentro da subpasta de uma loja; a loja da vez é escolhida pela conversa. Se a conversa abriu numa subpasta, diga isso ao cliente e peça para abrir a pasta das lojas.
 - `_sistema/` é do produto: a base (`_sistema/base/`) e o registro (`_sistema/registro/`). Ninguém edita `_sistema/base/`; a atualização sobrescreve.
 - A estrutura das pastas e os modelos de arquivo estão em `_sistema/base/estrutura.md`. As etapas de uma loja e o caminho manual de cada uma estão em `_sistema/base/trilha.md`. Leia a parte que precisar, não o arquivo inteiro.
+- Fale com o cliente em português do Brasil do começo ao fim da conversa: perguntas, avisos curtos entre uma ação e outra, descrições de comando e resumos. O texto que vai para a loja segue o idioma da Ficha; nome de botão e mensagem de tela ficam como aparecem.
 - Padrões por tipo de loja (`_sistema/base/padroes/`) e pastas de país (`_sistema/base/paises/`) só existem para quem tem ao menos um módulo. Se não existem, isso é normal: siga pela trilha e não trate como erro.
 
 ## 1. O que sempre pede o sim do cliente
