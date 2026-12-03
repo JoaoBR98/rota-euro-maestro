@@ -35,6 +35,20 @@ export function gravarBase(pastaLojas) {
   return versao;
 }
 
+/**
+ * Guarda num commit o arquivo de regras, que é do produto e fica no git da pasta. Só esse arquivo entra no commit,
+ * nada é enviado ao GitHub. Devolve "" quando não havia o que guardar.
+ */
+export function guardarRegras(pastaLojas, versao) {
+  if (!existsSync(join(pastaLojas, ".git")) || !gitDisponivel()) return "";
+  const git = (...a) => rodar("git", ["-C", pastaLojas, ...a]);
+  if (resolve(git("rev-parse", "--show-toplevel").saida || "") !== resolve(pastaLojas)) return "";
+  if (!git("status", "--porcelain", "--", ARQUIVO_REGRAS).saida) return "";
+  git("add", "--", ARQUIVO_REGRAS);
+  const c = git("commit", "-m", `Regras do produto atualizadas (Maestro ${versao})`, "--", ARQUIVO_REGRAS);
+  return c.ok ? "ok" : "falhou";
+}
+
 /** O git de verdade está instalado? No macOS, o atalho da Apple abre uma janela se as ferramentas faltam. */
 export function gitDisponivel() {
   if (platform() === "darwin" && !rodar("xcode-select", ["-p"]).ok && !existsSync("/opt/homebrew/bin/git") && !existsSync("/usr/local/bin/git")) return false;
@@ -137,6 +151,8 @@ async function principal() {
   if (a["so-base"]) {
     const v = gravarBase(pastaLojas);
     passo("Base e regras gravadas de novo", "ok", `Maestro ${v}`);
+    const g = guardarRegras(pastaLojas, v);
+    if (g) passo("Regras guardadas no git desta pasta", g, "só neste computador; nada foi enviado");
     process.stdout.write(linhas.join("\n") + "\n");
     return;
   }

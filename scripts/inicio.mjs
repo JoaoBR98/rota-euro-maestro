@@ -7,7 +7,7 @@ import { join } from "node:path";
 import {
   ARQUIVO_REGRAS, acharLojas, compararVersao, ler, lerLoja, raizPlugin, registrarInstalacao, situarPasta, tabela, versaoPlugin,
 } from "./lib/comum.mjs";
-import { gravarBase } from "./instalar.mjs";
+import { gravarBase, guardarRegras } from "./instalar.mjs";
 
 const LIMITE_LOJAS = 12;
 const linhas = [];
@@ -45,6 +45,7 @@ try {
     if (cmp < 0 || faltaRegras || faltaBase) {
       try {
         gravarBase(pl);
+        guardarRegras(pl, versao);
         const motivo = cmp < 0 ? `de ${gravada || "(sem versão)"} para ${versao}` : faltaRegras ? "o arquivo de regras faltava" : "a base faltava";
         registrarInstalacao(pl, "Base e regras gravadas de novo pelo início da conversa", "ok", motivo);
         linhas.push(`Base e regras desta pasta gravadas de novo (${motivo}).${faltaRegras ? " As regras valem a partir da próxima conversa." : ""}`);
