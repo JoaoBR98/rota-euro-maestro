@@ -89,8 +89,10 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/painel.mjs" --loja <subpasta>
 ```
 
 ```
-node "${CLAUDE_PLUGIN_ROOT}/scripts/registro.mjs" uso --skill situacao --loja <subpasta ou -> --pedido "<o que ele pediu>" --fez "quadro da etapa <n>; encaminhado para <skill, ou nada>" --sim "<passo escolhido, ou ->" --erro "<mensagem exata, ou ->" --proximo "<próximo passo>"
+node "${CLAUDE_PLUGIN_ROOT}/scripts/registro.mjs" uso --skill situacao --loja <subpasta ou -> --pedido "<o que ele pediu>" --fez "quadro da etapa <n>; encaminhado para <skill>" --sim "<passo escolhido, ou ->" --erro "<mensagem exata, ou ->" --proximo "<próximo passo>"
 ```
+
+Se nada foi encaminhado, o campo `--fez` leva só o quadro (`quadro da pasta: nenhuma loja`, `quadro da etapa 2`), sem o trecho "encaminhado para".
 
 ## Modos
 
